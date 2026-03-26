@@ -1,0 +1,109 @@
+SIGNALS AND SYSTEMS - COMPLETE NOTES
+
+UNIT 1: INTRODUCTION TO SIGNALS AND CLASSIFICATION
+A signal is a function that conveys information about a physical phenomenon.
+Signals are classified as:
+- Continuous-time signals: defined for all values of time t
+- Discrete-time signals: defined only at discrete time instants
+- Analog signals: continuous in time and amplitude
+- Digital signals: discrete in time and amplitude
+- Periodic signals: x(t) = x(t+T) for all t, where T is the period
+- Aperiodic signals: do not repeat
+- Energy signal: finite total energy, zero average power
+- Power signal: finite average power, infinite energy
+- Even signal: x(-t) = x(t)
+- Odd signal: x(-t) = -x(t)
+Unit step function u(t) = 1 for t>=0, 0 for t<0
+Unit impulse function delta(t): zero everywhere except t=0, integral = 1
+
+UNIT 2: FOURIER SERIES AND FOURIER TRANSFORM
+Fourier Series represents periodic signals as sum of sinusoids.
+For periodic signal x(t) with period T:
+x(t) = sum of Cn * e^(jnw0t) where w0 = 2*pi/T
+Cn = (1/T) * integral of x(t)*e^(-jnw0t) dt over one period
+Dirichlet conditions must be satisfied for Fourier series to exist.
+
+Fourier Transform for aperiodic signals:
+X(f) = integral of x(t)*e^(-j2*pi*f*t) dt from -inf to +inf
+Inverse: x(t) = integral of X(f)*e^(j2*pi*f*t) df
+
+Properties of Fourier Transform:
+- Linearity: a*x1(t) + b*x2(t) <-> a*X1(f) + b*X2(f)
+- Time shifting: x(t-t0) <-> X(f)*e^(-j2*pi*f*t0)
+- Frequency shifting: x(t)*e^(j2*pi*f0*t) <-> X(f-f0)
+- Time scaling: x(at) <-> (1/|a|)*X(f/a)
+- Convolution: x1(t)*x2(t) <-> X1(f)*X2(f)
+- Multiplication: x1(t)*x2(t) <-> X1(f) convolved with X2(f)
+- Parseval's theorem: integral |x(t)|^2 dt = integral |X(f)|^2 df
+
+UNIT 3: LAPLACE TRANSFORM
+Laplace Transform converts time-domain signals to s-domain.
+X(s) = integral of x(t)*e^(-st) dt from 0 to infinity
+where s = sigma + jw (complex frequency)
+
+Region of Convergence (ROC):
+- ROC determines whether Laplace transform exists
+- For causal systems: ROC is right half of s-plane
+- For stable systems: ROC includes jw axis
+- Poles and zeros determine system behavior
+
+Common Laplace pairs:
+- u(t) <-> 1/s
+- e^(-at)*u(t) <-> 1/(s+a)
+- delta(t) <-> 1
+- t*u(t) <-> 1/s^2
+
+Properties:
+- Linearity, time shifting, s-domain shifting
+- Differentiation: dx/dt <-> s*X(s) - x(0-)
+- Integration: integral x dt <-> X(s)/s
+- Initial value theorem: x(0+) = lim s*X(s) as s->infinity
+- Final value theorem: x(infinity) = lim s*X(s) as s->0
+
+UNIT 4: Z-TRANSFORM
+Z-Transform is used for discrete-time signal analysis.
+X(z) = sum of x[n]*z^(-n) from n=-infinity to +infinity
+where z is a complex variable
+
+ROC for Z-transform:
+- For causal sequences: ROC is outside a circle |z| > r
+- For anti-causal: ROC is inside a circle |z| < r
+- For stable systems: ROC includes unit circle |z| = 1
+
+Common Z-transform pairs:
+- delta[n] <-> 1
+- u[n] <-> z/(z-1)
+- a^n*u[n] <-> z/(z-a)
+
+Inverse Z-transform methods:
+- Partial fraction expansion
+- Power series expansion
+- Residue method
+
+Properties:
+- Linearity, time shifting, z-domain scaling
+- Convolution in time = multiplication in z-domain
+
+UNIT 5: LTI SYSTEMS AND CONVOLUTION
+Linear Time-Invariant (LTI) systems obey:
+- Linearity: superposition principle applies
+- Time-invariance: system behavior doesn't change with time
+
+Impulse response h(t): output of system when input is delta(t)
+Transfer function H(s) = Laplace transform of h(t)
+
+Convolution:
+y(t) = x(t) convolved with h(t) = integral of x(tau)*h(t-tau) d(tau)
+For discrete: y[n] = sum of x[k]*h[n-k]
+
+Causality: h(t) = 0 for t < 0
+Stability: integral of |h(t)| dt < infinity (BIBO stability)
+
+Frequency response H(f) = Fourier transform of h(t)
+System output spectrum: Y(f) = X(f) * H(f)
+
+Types of filters:
+- Low pass filter: passes low frequencies, blocks high
+- High pass filter: passes high frequencies, blocks low
+- Band pass filter: passes a band of frequencies
+- Band stop filter: blocks a band of frequencies

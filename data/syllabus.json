@@ -1,0 +1,11 @@
+{
+  "subject": "Signals and Systems",
+  "total_marks": 50,
+  "units": [
+    "Unit 1: Introduction to Signals and Classification",
+    "Unit 2: Fourier Series and Fourier Transform",
+    "Unit 3: Laplace Transform",
+    "Unit 4: Z-Transform",
+    "Unit 5: LTI Systems and Convolution"
+  ]
+}
